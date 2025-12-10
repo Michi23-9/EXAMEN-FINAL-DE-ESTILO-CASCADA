@@ -1,0 +1,286 @@
+
+   <!-- (Pregunta 3)
+        Cómo asegurar la compatibilidad con animaciones en navegadores modernos:
+         1. Usar propiedades estandarizadas (como 'opacity' y 'transform').
+        2. En producción, una herramienta como SASS o un posprocesador CSS aseguraría
+            que se añadan prefijos de navegador (-webkit-, -moz-, etc.) a las propiedades
+            como 'transition' y 'transform' si fuera necesario para navegadores antiguos.
+            Tailwind CSS ya incluye auto-prefixing en su herramienta CLI, lo que facilita
+            la compatibilidad en la práctica.-->        
+<!--(pregunta 4)
+Tailwind CSS es la elección ideal para este proyecto de "Eventos Académicos" porque:
+Desarrollo Ágil y Control Total: Permite aplicar clases utilitarias (p-4, text-lg, 
+bg-blue-600) directamente en el HTML para el espaciado, 
+la tipografía, el color y los efectos hover. Esto elimina la necesidad de escribir CSS personalizado complejo.
+Responsividad Integrada: La creación de tarjetas responsivas es trivial usando 
+prefijos como md: y lg: (grid-cols-1 md:grid-cols-2), facilitando la adaptación a múltiples tamaños de 
+pantalla sin media queries manuales.
+Mantenimiento Localizado: Las reglas de estilo se aplican a nivel de componente, 
+lo que mejora la escalabilidad y el mantenimiento, ya que los cambios en una tarjeta no afectan
+ globalmente a otros estilos.-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia - Diseño Institucional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Desplazamiento suave para la navegación interna */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Definición de colores base (institucional: #002B5B, #00A6ED, #4e54c8) */
+        :root {
+            --color-primary: #002B5B; /* Azul Institucional Oscuro */
+            --color-secondary: #00A6ED; /* Azul Institucional Claro/Cian */
+            --color-tertiary: #4e54c8; /* Morado/Índigo para Hero */
+        }
+        /* Clases CSS personalizadas */
+        .bg-primary-dark {
+            background-color: var(--color-primary);
+        }
+        .text-secondary-light {
+            color: var(--color-secondary);
+        }
+        
+        /* 1. Animación Inicial (Fade-in y Desplazamiento Vertical) */
+        .hero-banner-initial {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 0.8s ease-out; 
+        }
+        .hero-banner-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Estilo para los enlaces del Navbar en el nuevo fondo oscuro */
+        .navbar-dark-link {
+            color: white; /* Texto blanco en navbar oscuro */
+            opacity: 0.8;
+            transition: opacity 0.2s, background-color 0.2s;
+        }
+        .navbar-dark-link:hover {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.1); /* Ligero hover */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+    <header class="bg-primary-dark shadow-lg sticky top-0 z-20">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#inicio" class="text-3xl font-extrabold text-secondary-light">Academia</a>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#inicio" class="navbar-dark-link px-3 py-2 text-lg font-medium">Inicio</a>
+                        <a href="#eventos" class="navbar-dark-link px-3 py-2 text-lg font-medium">Eventos</a>
+                        <a href="#contacto" class="navbar-dark-link px-3 py-2 text-lg font-medium">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio" class="pt-20">
+        <section id="hero-banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-cover bg-center rounded-xl shadow-2xl hero-banner-initial" 
+                 style="background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-tertiary) 100%); min-height: 400px;">
+            <div class="flex flex-col items-center justify-center h-full text-center py-20">
+                <h1 class="text-6xl font-extrabold text-white mb-4 tracking-tight">
+                    ACADEMIA DE EXCELENCIA
+                </h1>
+                <p class="text-xl text-white opacity-90 mb-8 max-w-2xl font-light">
+                    Impulsando tu futuro con tecnología y conocimiento de vanguardia.
+                </p>
+                <a href="#eventos" style="background-color: var(--color-secondary);" class="text-primary-dark font-bold py-3 px-8 rounded-full shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                    Ver Eventos
+                </a>
+            </div>
+        </section>
+
+        <section id="eventos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12" style="color: var(--color-primary);">
+                Próximos Eventos Académicos
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-blue-600">
+                    <div class="h-32 bg-gradient-to-r from-blue-700 to-indigo-800 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">🤖 AI</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Conferencia de Inteligencia Artificial</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">15 de Enero, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-green-600">
+                    <div class="h-32 bg-gradient-to-r from-emerald-600 to-teal-700 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">💻 WebDev</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Taller de Desarrollo Web Avanzado</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">22 de Enero, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-green-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-green-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+                
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-orange-600">
+                    <div class="h-32 bg-gradient-to-r from-red-600 to-orange-700 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">🔒 Security</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Seminario de Ciberseguridad</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">5 de Febrero, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-orange-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-cyan-600">
+                    <div class="h-32 bg-gradient-to-r from-cyan-600 to-blue-500 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">📊 Data</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Workshop de Análisis de Datos</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">19 de Febrero, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-cyan-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-cyan-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+                
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-gray-700">
+                    <div class="h-32 bg-gradient-to-r from-gray-700 to-gray-900 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">☁️ Cloud</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Certificación en Cloud Computing</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">5 de Marzo, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-gray-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+                
+                <article class="evento-card bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden border-t-8 border-pink-600">
+                    <div class="h-32 bg-gradient-to-r from-pink-600 to-fuchsia-700 flex items-center justify-center text-white text-opacity-90 p-4">
+                        <span class="text-4xl font-bold">🎨 UX/UI</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="evento-titulo text-xl font-semibold text-gray-900 mb-2">Bootcamp de Diseño de Experiencia</h3>
+                        <p class="text-sm text-gray-500 mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="font-medium">18 de Marzo, 2025</span>
+                        </p>
+                        <button class="btn-inscribir block w-full text-center bg-pink-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-pink-700 transition duration-150 mt-4">Inscribirse</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <section id="contacto" class="py-16 bg-primary-dark shadow-inner text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-white text-center mb-12">
+                Contáctanos
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                <div class="p-6 rounded-lg border border-gray-700">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary-light">Información Clave</h3>
+                    <p class="text-gray-300 mb-2">📧 Email: **info@academia.com**</p>
+                    <p class="text-gray-300 mb-2">📞 Teléfono: **+1 555 123 4567**</p>
+                    <p class="text-gray-300 mt-4">Av. Central #123, Campus Principal, Ciudad Capital</p>
+                </div>
+
+                <div class="md:col-span-2 bg-gray-800 p-8 rounded-lg shadow-xl border-t-4 border-secondary-light">
+                    <h3 class="text-2xl font-semibold mb-6 text-white">Envíanos un Mensaje</h3>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="mb-4">
+                                <label for="nombre" class="block text-gray-300 font-medium mb-2">Nombre</label>
+                                <input type="text" id="nombre" class="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-gray-700 text-white transition duration-150" placeholder="Tu nombre completo">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-300 font-medium mb-2">Correo Electrónico</label>
+                                <input type="email" id="email" class="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-gray-700 text-white transition duration-150" placeholder="ejemplo@correo.com">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="mensaje" class="block text-gray-300 font-medium mb-2">Mensaje</label>
+                            <textarea id="mensaje" rows="4" class="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 bg-gray-700 text-white transition duration-150" placeholder="Escribe tu consulta aquí..."></textarea>
+                        </div>
+                        <button type="submit" style="background-color: var(--color-secondary);" class="w-full text-primary-dark font-bold py-3 rounded-lg hover:opacity-90 shadow-md hover:shadow-lg transition duration-150">
+                            Enviar Consulta
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="mt-8 md:mt-0 md:order-1">
+                <p class="text-center text-base text-gray-500">
+                    &copy; 2025 Academia de Eventos. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 1. Script para la animación inicial (Fade-in y desplazamiento)
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const heroBanner = document.getElementById('hero-banner');
+            setTimeout(() => {
+                heroBanner.classList.add('hero-banner-animate');
+            }, 100);
+        });
+
+        // 2. Funcionalidad para los botones de inscripción
+        document.querySelectorAll('.btn-inscribir').forEach(button => {
+            button.addEventListener('click', function() {
+                const eventTitle = this.closest('.evento-card').querySelector('.evento-titulo').textContent.trim();
+                alert('¡Inscripción iniciada para: ' + eventTitle + '!');
+            });
+        });
+
+        // 3. Funcionalidad para el formulario de contacto (simulado)
+        document.querySelector('button[type="submit"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Validación simple para mostrar el alert
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            
+            if (nombre && email) {
+                alert('¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.');
+                this.closest('form').reset();
+            } else {
+                 alert('Por favor, rellena tu Nombre y Correo Electrónico.');
+            }
+        });
+    </script>
+
+</body>
+</html>
